@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Letter — PlayPlus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #1c2c8e;
+      --bg-mid: #273fb5;
+      --bg-bottom: #314bd0;
+      --card-bg: rgba(255, 252, 244, 0.97);
+      --card-ink: #1b2454;
+      --muted: #5a648a;
+      --door-wood: #9e6b43;
+      --door-dark: #6e4527;
+      --wreath-green: #4d9a3b;
+      --ribbon-red: #c9322c;
+      --gold: #f5b935;
+      --border: #d9def2;
+      --focus: #2b47c7;
+      --error-bg: #fdecec;
+      --error-ink: #9b1c1c;
+      --ok-bg: #eef9f1;
+      --ok-ink: #1b5e34;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: #f8faff;
+      padding: 1.5rem 1rem 2.5rem;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(255, 216, 77, 0.34), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.14), transparent 24%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+    }
+
+    main {
+      max-width: 29rem;
+      margin: auto;
+      background: var(--card-bg);
+      color: var(--card-ink);
+      padding: 1.5rem 1.35rem 1.6rem;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 216, 77, 0.78);
+      box-shadow:
+        0 20px 45px rgba(10, 17, 58, 0.45),
+        0 0 0 6px rgba(255, 255, 255, 0.12),
+        0 0 38px rgba(255, 216, 77, 0.25);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .85rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: .70rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--door-dark);
+      background: linear-gradient(135deg, #fff3c4, #ffd84d);
+      padding: .32rem .72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(158, 107, 67, 0.35);
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(27, 36, 84, 0.1);
+      flex: 0 0 auto;
+    }
+
+    .logo-wrap img {
+      display: block;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--bg-top);
+    }
+
+    .lead {
+      margin: .45rem 0 .9rem;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .rules {
+      margin: 0 0 1rem;
+      padding: .75rem .9rem;
+      border-radius: 14px;
+      background: #f3f6ff;
+      border: 1px solid var(--border);
+      font-size: .84rem;
+      color: var(--card-ink);
+    }
+    .rules ul { margin: .25rem 0 0; padding-left: 1.15rem; }
+    .rules li { margin: .15rem 0; }
+
+    .divider {
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--bg-top), var(--focus), #5c7cfa);
+      margin: .85rem 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-top: .85rem;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    input:not([type=checkbox]) {
+      width: 100%;
+      margin-top: .32rem;
+      font: 400 1rem/1.4 "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--card-ink);
+      background: #fff;
+      padding: .68rem .8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+    }
+
+    input:not([type=checkbox]):focus {
+      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(43, 71, 199, 0.16);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-weight: 500;
+      font-size: .88rem;
+      line-height: 1.45;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    input[type=checkbox] {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: .12rem 0 0;
+      accent-color: var(--ribbon-red);
+      flex: 0 0 auto;
+    }
+
+    .note {
+      margin: .6rem 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    button.primary {
+      width: 100%;
+      margin-top: 1.1rem;
+      font: 700 1rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif;
+      color: #fffdf8;
+      background: linear-gradient(180deg, #df3f37 0%, var(--ribbon-red) 100%);
+      border: 1px solid #96201b;
+      border-bottom-width: 4px;
+      border-radius: 13px;
+      padding: .85rem 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(201, 50, 44, 0.28);
+    }
+
+    button:disabled { opacity: .6; cursor: not-allowed; }
+
+    #surat {
+      margin-top: 1.15rem;
+      border-radius: 16px;
+    }
+
+    .card-ok {
+      padding: 1.05rem 1.1rem;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--wreath-green);
+      color: var(--ok-ink);
+      border-radius: 16px;
+    }
+
+    .card-err {
+      padding: .95rem 1rem;
+      background: var(--error-bg);
+      border: 1.5px solid var(--ribbon-red);
+      color: var(--error-ink);
+      border-radius: 16px;
+      font-weight: 500;
+    }
+
+    .card-info {
+      padding: .95rem 1rem;
+      background: #fff9e6;
+      border: 1.5px dashed var(--door-wood);
+      color: var(--card-ink);
+      border-radius: 16px;
+    }
+
+    .tier {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      background: #fff3c4;
+      color: var(--door-dark);
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      margin-bottom: .45rem;
+    }
+
+    .prize {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: .2rem 0 .65rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: .5rem;
+      margin-top: .75rem;
+    }
+
+    button.secondary {
+      flex: 1;
+      font: 600 .88rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif;
+      padding: .62rem .75rem;
+      border-radius: 10px;
+      border: 1px solid var(--wreath-green);
+      background: #fff;
+      color: var(--ok-ink);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand-bar">
+      <span class="badge">PlayPlus | Rental PS Gorontalo</span>
+      <div class="logo-wrap">
+        <img src="./icon/LOGO FULL.png" alt="Logo PlayPlus">
+      </div>
+    </div>
+
+    <h1>Christmas Letter</h1>
+    <p class="lead">Selamat merayakan Natal! Buka suratmu dari PlayPlus dan nikmati hadiahnya, ya.</p>
+
+    <div class="rules">
+      <strong>Ketentuan singkat:</strong>
+      <ul>
+        <li>Wajib follow IG <strong>@playplus.official</strong> &amp; TikTok <strong>@playplus.gtlo</strong>.</li>
+        <li>Surat resmi dikirim via DM; ambil hadiah maks. <strong>2 Januari 2027</strong>.</li>
+        <li>Minimal bermain <strong>1 jam</strong> saat pengambilan hadiah.</li>
+      </ul>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <form id="f">
+      <label for="kode">Kode undangan
+        <input id="kode" name="kode" required placeholder="PP-XXXXXX" autocomplete="off">
+      </label>
+
+      <label for="nama">Nama
+        <input id="nama" name="nama" required maxlength="50" autocomplete="name">
+      </label>
+
+      <label for="ig">Username Instagram
+        <input id="ig" name="ig" required maxlength="31" placeholder="@username" autocomplete="username">
+      </label>
+
+      <label class="check-label">
+        <input id="follow" type="checkbox" required>
+        <span>Saya sudah follow @playplus.official (IG) dan @playplus.gtlo (TikTok)</span>
+      </label>
+
+      <button id="btn" class="primary" type="submit">Buka surat</button>
+    </form>
+
+    <div id="surat" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    // GANTI dengan URL Web App /exec terbaru setelah deploy ulang
+    const API = "https://script.google.com/macros/s/AKfycbwj3O9oIock5Vc5YJZU_5w9Nfh35sHtzrN_5XOLqZJL3Co9Dr62sf8npDEW_jbnEFAsmg/exec";
+    const $ = id => document.getElementById(id);
+
+    // Auto-isi kode jika link dibagikan dengan ?kode=PP-XXXXXX
+    const params = new URLSearchParams(location.search);
+    const kodeParam = (params.get("kode") || "").trim().toUpperCase();
+    if (kodeParam) $("kode").value = kodeParam;
+
+    function idAlat() {
+      try {
+        let id = localStorage.getItem("playplus_alat");
+        if (!id) {
+          id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+          localStorage.setItem("playplus_alat", id);
+        }
+        return id;
+      } catch {
+        return "";
+      }
+    }
+
+    function renderBox(html, cls) {
+      $("surat").innerHTML = `<div class="${cls}">${html}</div>`;
+    }
+
+    $("f").addEventListener("submit", async e => {
+      e.preventDefault();
+      const alat = idAlat();
+      if (!alat) {
+        renderBox("Buka link ini di browser biasa (bukan mode privat/incognito).", "card-err");
+        return;
+      }
+
+      const btn = $("btn");
+      btn.disabled = true;
+      renderBox("Membuka surat…", "card-info");
+
+      const payload = {
+        kode: $("kode").value.trim().toUpperCase(),
+        nama: $("nama").value.trim(),
+        ig: $("ig").value.trim().replace(/^@/, "").toLowerCase(),
+        alat
+      };
+
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const raw = await res.text();
+        const d = JSON.parse(raw);
+
+        if (!d.ok) {
+          renderBox(d.pesan || "Klaim belum bisa diproses.", "card-err");
+          return;
+        }
+
+        const safeNama = d.nama.replace(/[<>&"]/g, c => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;" }[c]));
+        const safeHadiah = d.hadiah.replace(/[<>&"]/g, c => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;" }[c]));
+        const ringkasan = `Christmas Letter PlayPlus - ${payload.kode} | ${d.nama} (@${payload.ig}) | ${d.level}: ${d.hadiah} | Batas klaim: ${d.batasKlaim}`;
+
+        renderBox(`
+          <span class="tier">Level ${d.level}${d.ulang ? " • Arsip Klaim" : ""}</span>
+          <div>Halo <strong>${safeNama}</strong>! 🎄</div>
+          <div class="prize">🎁 ${safeHadiah}</div>
+          <div style="font-size:.88rem">
+            Screenshot surat ini. Surat resmi akan dikirim via DM.<br>
+            Main minimal <strong>1 jam</strong> &amp; ambil paling lambat <strong>${d.batasKlaim}</strong>.
+          </div>
+          <div class="actions">
+            <button id="copyBtn" class="secondary" type="button">Salin ringkasan</button>
+          </div>
+        `, "card-ok");
+
+        $("copyBtn").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(ringkasan);
+            $("copyBtn").textContent = "Tersalin ✓";
+          } catch {
+            $("copyBtn").textContent = "Gagal salin";
+          }
+        };
+      } catch {
+        renderBox("Koneksi bermasalah. Coba lagi dengan kode yang sama.", "card-err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
